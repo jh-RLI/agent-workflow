@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agent-workflow",
+  "description": "Pipeline v1 skills for agent-driven development workflows.",
+  "owner": { "name": "jh-RLI", "url": "https://github.com/jh-RLI" },
+  "plugins": [
+    {
+      "name": "agent-workflow",
+      "description": "Pipeline skills: map to spec, tickets, implement, review, docs.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
