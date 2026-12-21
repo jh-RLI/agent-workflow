@@ -16,7 +16,7 @@ type: grilling               # research | prototype | grilling | task (tickets; 
 mode: HITL                   # AFK (agent alone) | HITL (human in the loop)
 status: open                 # open | claimed | done | dropped
 assignee: null               # GitHub handle, else first name, or `agent`; empty while unclaimed
-for: [student, agent]        # who may take it: jonas | student | colleague | agent
+for: [student, agent]        # who may take it: maintainer | student | colleague | agent
 priority: medium             # high | medium | low; empty = not yet triaged
 difficulty: easy             # easy | medium | hard: skill and context needed, not effort
 size: S                      # S (≤ ½ day) | M (≤ 2 days) | L (more: split before assigning)
@@ -31,6 +31,8 @@ Meaning of the less obvious ones:
 
 - **status.** `claimed` + `assignee` is the claim: set both before starting work, so others skip
   the item. `dropped` means out of scope or won't do; it is never counted as done.
+- **for.** `maintainer` is the person who leads the project and its maps; `student` and
+  `colleague` take handed-off work; `agent` runs alone.
 - **difficulty vs size.** Difficulty is how hard (filters what a student can take), size is how
   long (what a workload overview sums: S = 0.5, M = 2, L = 5 days). Keep both; "small but tricky"
   and "big but simple" are both real.
