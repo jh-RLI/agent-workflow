@@ -1,0 +1,61 @@
+# Work item fields
+
+A **work item** is a ticket (a step on a wayfinder map) or a backlog item (work that fell out of
+scope of an effort and waits to be picked up). Both are one Markdown note each and carry the same
+YAML frontmatter. Every skill in this plugin that creates, claims or closes a work item uses these
+fields and checks them (see [Checklist](#checklist)).
+
+## Fields
+
+```yaml
+kind: ticket                 # ticket | backlog
+project: oeplatform          # repo name; work without a repo uses a slug from the owner's slug list
+map: "[[Map - X]]"           # tickets only: the map the ticket belongs to
+origin: "access-log review, 2026-09-01"  # backlog only: where and when it surfaced
+type: grilling               # research | prototype | grilling | task (tickets; optional for backlog)
+mode: HITL                   # AFK (agent alone) | HITL (human in the loop)
+status: open                 # open | claimed | done | dropped
+assignee: null               # GitHub handle, else first name, or `agent`; empty while unclaimed
+for: [student, agent]        # who may take it: jonas | student | colleague | agent
+priority: medium             # high | medium | low; empty = not yet triaged
+difficulty: easy             # easy | medium | hard: skill and context needed, not effort
+size: S                      # S (≤ ½ day) | M (≤ 2 days) | L (more: split before assigning)
+decide_with: [Jonas]         # people the assignee must decide with; empty list if none
+triaged: false               # true once a human confirmed for/priority/difficulty/size/decide_with
+blocked_by: []               # ids of work items that must be done first
+created: 2026-12-21
+closed: null                 # date the status became done or dropped
+```
+
+Meaning of the less obvious ones:
+
+- **status.** `claimed` + `assignee` is the claim: set both before starting work, so others skip
+  the item. `dropped` means out of scope or won't do; it is never counted as done.
+- **difficulty vs size.** Difficulty is how hard (filters what a student can take), size is how
+  long (what a workload overview sums: S = 0.5, M = 2, L = 5 days). Keep both; "small but tricky"
+  and "big but simple" are both real.
+- **decide_with.** When set, the note has a section `## Decide with <name>` listing each decision
+  the assignee must not take alone. HITL is different: it means a human works *in* the loop, not
+  that someone must sign off on specific decisions.
+
+## Who fills what
+
+- **Mechanical fields** are always set by the agent, never left to a human: `kind`, `project`,
+  `map`, `origin`, `status`, `assignee`, `created`, `closed`.
+- **Judgment fields** (`for`, `priority`, `difficulty`, `size`, `decide_with`) are filled by the
+  agent as a proposal with `triaged: false`. Only a human sets `triaged: true`.
+
+## Checklist
+
+Run this on every work item a skill creates or touches. Repair what you can; report what you
+cannot (e.g. an unknown project slug) instead of guessing.
+
+1. All fields above are present (`map` only on tickets, `origin` only on backlog items).
+2. Every value is one of the allowed values; dates are `YYYY-MM-DD`.
+3. `status: claimed` has an `assignee`; `status: open` has none.
+4. `status: done | dropped` has `closed`; `open | claimed` has `closed: null`.
+5. `decide_with` not empty → the `## Decide with …` section exists.
+6. `size: L` and unclaimed → propose a split before anyone takes it.
+7. Old items (fields like `owner`, `claimed`, `labels`, or `status: resolved`, or a backlog row
+   without its own note) are converted when touched: `claimed` → `assignee`, `resolved` → `done`,
+   drop `owner` and ticket `labels`, give the backlog row its own note. No bulk migration.
