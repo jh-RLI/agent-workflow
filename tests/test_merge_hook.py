@@ -41,6 +41,7 @@ class MergeHook(unittest.TestCase):
                 git(clone, "checkout", "-q", "-b", branch, "--no-track", "origin/trunk")
             git(clone, "remote", "set-head", "origin", "trunk")
         git(root / "feat", "branch", "main", "origin/trunk")
+        git(root / "main", "branch", "feat", "origin/trunk")
         # a branch that tracks the default branch, in a clone where a bare push follows the upstream
         git(root, "clone", "-q", "remote.git", "tracks-trunk")
         git(root / "tracks-trunk", "checkout", "-q", "-b", "topic", "--track", "origin/trunk")
@@ -162,6 +163,61 @@ class MergeHook(unittest.TestCase):
             "ls",
         )
         self.expect(PASS, "git push --tags", "git push origin main:feat", repo="main")
+
+    def test_folder_and_branch_are_followed_through_the_command(self):
+        self.expect(
+            ASK,
+            "git switch main && git switch feat && git switch - && git push",
+            "git checkout --track origin/trunk && git push",
+            "git -C ../main switch feat; git -C ../feat checkout main && git -C ../feat push",
+            "pushd ../main && git push",
+            "git branch -M main && git push",
+            "B=main; git push origin $B",
+        )
+        self.expect(
+            ASK,
+            "(cd ../feat && git status) && git push",
+            "X=$(cd ../feat && pwd); git push",
+            'cd "$(git rev-parse --show-toplevel)" && git push',
+            repo="main",
+        )
+        self.expect(
+            PASS,
+            'cd "$(git rev-parse --show-toplevel)" && git push',
+            "BRANCH=$(git branch --show-current) && git push -u origin $BRANCH",
+            'BRANCH="$(git branch --show-current)"; git push -u origin "${BRANCH}"',
+            f"D={self.root}/feat; cd $D && git push",
+        )
+        self.expect(
+            PASS,
+            "git switch --create fix && git push -u origin HEAD",
+            "git checkout --orphan fix && git push -u origin HEAD",
+            repo="main",
+        )
+
+    def test_command_inside_double_quotes(self):
+        self.expect(
+            ASK,
+            'echo "$(git push origin main 2>&1)"',
+            'RESULT="$(gh pr merge 3 --squash 2>&1)"',
+        )
+        self.expect(DENY, 'echo "done: $(git push --force)"')
+        self.expect(
+            PASS,
+            'git commit -m "don\'t merge $(date)" && git push',
+            "echo 'literal $(git push --force)'",
+        )
+
+    def test_rarer_spellings(self):
+        self.expect(ASK, "git push origin feat:heads/main", "setsid git push origin main")
+        self.expect(DENY, "git push -4f origin feat")
+        self.expect(
+            PASS,
+            "git commit -m $'don\\'t merge'",
+            "cat > f <<\\EOF\ngit push --force\nEOF",
+            "gh pr merge --help",
+            "git push --help",
+        )
 
     def test_script_output(self):
         for command, decision in (

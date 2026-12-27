@@ -21,5 +21,5 @@ repository:
 - **Blocks:** every force push, `--force-with-lease` included.
 
 It needs `python3` on the `PATH`; without it, commands run unchecked. It recognises commands by their
-text, so it prevents accidents, not deliberate bypassing: aliases, scripts, `bash -c "..."` and
-`gh api` get past it. Test: `python3 -m unittest discover tests`.
+text, so it prevents accidents, not deliberate bypassing: aliases, scripts, `bash -c "..."`,
+`git --git-dir` and `gh api` get past it. Test: `python3 -m unittest discover tests`.
