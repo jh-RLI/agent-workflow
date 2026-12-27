@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "agent-workflow",
-      "description": "Pipeline skills: map to spec, tickets, implement, review, docs.",
+      "description": "Pipeline skills: map to spec, tickets, implement, docs, review.",
       "source": "./",
       "category": "productivity"
     }
