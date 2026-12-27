@@ -7,6 +7,8 @@ Every change adds a line under "Unreleased", written for the people who use the 
 - New skill `triage-work-items`: an agent shows its proposals for waiting tickets, backlog items and
   candidates as a table, you answer in chat ("ok, 3 low, 5 drop"), and it updates the notes. Runs at
   the end of a session or as a round of at most 10 items, and works old backlog tables off bit by bit.
+- Work item fields: only a project's maintainer confirms proposals (`triaged: true`), and candidates have
+  their own short list of fields.
 - Agents may open pull requests in this repo; every merge still needs a human's yes.
 - Work item fields reference (`docs/work-item-fields.md`): one set of frontmatter fields for tickets
   and backlog items, with a checklist for skills. Includes `needs_you`, the question that stopped an
