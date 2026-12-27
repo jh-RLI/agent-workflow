@@ -53,11 +53,18 @@ Meaning of the less obvious ones:
   `map`, `origin`, `status`, `assignee`, `created`, `closed`, `needs_you`.
 - **Judgment fields** (`for`, `priority`, `difficulty`, `size`, `decide_with`) are filled by the
   agent as a proposal with `triaged: false`.
-- **`triaged: true`** is set by a human, or by an agent after the human's explicit answer for that
-  item. A blanket "ok" covers exactly the items shown. Agents working alone never set it.
+- **`triaged: true`** is set by the project's maintainer, or by an agent after the maintainer's explicit
+  answer for that item. A blanket "ok" covers exactly the items shown. Agents working alone never set it.
+  How to ask for that answer: [`triage-work-items`](../skills/triage-work-items/SKILL.md).
 - **Changing a confirmed value:** an agent writes the new proposal and the reason in the note and sets
   `triaged: false`. It never changes a confirmed value silently.
 - Closed items need no triage: `triaged: false` on a `done` or `dropped` item means nothing.
+
+## Candidates
+
+A **candidate** is a theme on a roadmap that may become its own map. It is not a work item and carries
+fewer fields: `kind: candidate`, `project`, `status`, `priority`, `triaged`, `blocked_by`, `created`,
+`closed`. Its only judgment field is `priority`. The checklist covers these fields only.
 
 ## Checklist
 
@@ -73,4 +80,5 @@ cannot (e.g. an unknown project slug) instead of guessing.
 7. `size: L` and unclaimed → propose a split before anyone takes it.
 8. Old items (fields like `owner`, `claimed`, `labels`, or `status: resolved`, or a backlog row
    without its own note) are converted when touched: `claimed` → `assignee`, `resolved` → `done`,
-   drop `owner` and ticket `labels`, give the backlog row its own note. No bulk migration.
+   drop `owner` and ticket `labels`, give the backlog row its own note (in triage: only once it is
+   confirmed). No bulk migration.
