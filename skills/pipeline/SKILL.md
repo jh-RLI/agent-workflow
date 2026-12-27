@@ -16,9 +16,12 @@ stage too, with smaller outputs.
 ## Steps
 
 1. **Read the run note** in full and run the checklist in
-   [`docs/work-item-fields.md`](../../docs/work-item-fields.md) on it. If `needs_you` is set, put that
-   question to the human first; record the answer in the note and clear the field.
-2. **No block yet → [open a run](#open-a-run).**
+   [`docs/work-item-fields.md`](../../docs/work-item-fields.md) on it. Note `done` or
+   `dropped` → say so and stop. If `needs_you` is set, take the human's answer from the note, else put the
+   question to them first; then move the answer, with name and date, to `## Answers` in the note, clear the field and
+   remove the section.
+2. **No block yet → [open a run](#open-a-run).** Block there → the claim belongs to the run, whoever holds
+   it: go on, and claim the note again if it is unclaimed.
 3. **Do the stage named in the block.** Open only `stages/<stage>.md` and follow it to its end condition.
    No file for that stage → this version doesn't ship it yet: say so and stop.
 4. **Update the block**, then report to the human: what was written, where, and which stage is next.
@@ -31,12 +34,13 @@ stage too, with smaller outputs.
    **plain task**, done directly in its ticket: a data run, a deploy, provisioning, a measurement, a config
    value, a bug fix under ~20 lines that comes with a test. A new feature gets a run, however small. Plain
    task → say so and stop.
-2. Every item in the note's `blocked_by` is done; otherwise name the open ones and stop.
+2. Every item in the note's `blocked_by` is done, and nobody else has claimed the note; otherwise say what is
+   in the way and stop.
 3. **Ask the human** whether to open the run, naming the repo, the base branch and the **slug** (short,
    kebab-case) you would use. Continue after their yes to these values; ask also when the note says
    `mode: AFK` or the human said "run it through".
-4. Claim the note (`status: claimed`, `assignee`: the human you work with). It stays claimed until the
-   run ends.
+4. Claim the note: `status: claimed`, `assignee`: the human you work with, or `agent` if you run alone. It
+   stays claimed until the run ends or [only a human can go on](#rules-for-every-stage).
 5. Create the run's own worktree beside the repo, so the human's checkout stays as it is. The branch is
    named after the slug until Gate 1 gives it its final name. Without a remote, skip the fetch and start
    from `<base>`:
@@ -99,5 +103,6 @@ An open question for a human is not in the block: it lives in the note's `needs_
 - **Untracked context.** A worktree holds tracked files only. A gitignored `CLAUDE.md`, glossary or
   `docs/agents/` file exists only in `Repo`: look there too.
 - **Only a human can go on, and none is there** (you run alone, or they don't answer): set `needs_you`
-  to the question in one line, add a `## Needs you` section with the options and your recommendation,
-  set the note back to `status: open` without assignee, and end. A gate is never passed on an assumption.
+  to the question in one line, add a `## Needs you` section with the options and your recommendation (at a
+  gate: the full gate message), set the note back to `status: open` without assignee, and end. A
+  gate is never passed on an assumption.

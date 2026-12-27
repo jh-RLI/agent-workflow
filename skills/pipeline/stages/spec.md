@@ -3,7 +3,8 @@
 **Starts when** the block says `Stage: spec`.
 **Reads** the run note; if it belongs to a map, the map and every decision ticket the note links; the
 repo's glossary, ADRs, `AGENTS.md` and `docs/agents/`.
-**Writes**, all in the worktree: `.scratch/<slug>/spec.md`, plus drafts of missing repo files. Nothing is
+**Writes**, all in the worktree: `.scratch/<slug>/spec.md`, plus drafts of missing repo files, glossary terms
+and ADRs. Nothing is
 committed or published in this stage.
 **Ends when** the human has confirmed the **seams** (the interfaces the feature is tested at) and the spec
 is written with them.
@@ -20,6 +21,9 @@ is written with them.
    The spec is shared, while map, tickets and run note may be private notes. So the spec states each
    decision with its reason in full, and names as source what a reader of the repo can open, else who decided
    and when ("Jo, 2026-12-21"). The same holds for tickets and issues.
+
+   A term the glossary lacks, or a decision that is hard to reverse and surprising without its reason, goes
+   into the repo's glossary or ADR folder as a draft, if the repo has one (`domain-modeling` if installed).
 3. **Ask the human once**, in one message: the open decisions from step 2, and the **seams** you propose
    (existing ones before new ones, as high as possible, ideally one). Wait for their answers.
 4. **Write the spec.** Follow `to-spec`, except:
@@ -48,7 +52,8 @@ is written with them.
 
    Open the candidate pages before you choose. Extend a page that covers the area; create one only where
    none does, say why, and include its navigation entry. The layout has no place for a kind → write that
-   in the row, plan the content under "Using it" on the developer page, and propose a backlog item.
-   Content that belongs outside the repo and its docs repo becomes a line on the run note.
+   in the row, plan the content under a short heading "Using it" on the developer page, and propose a backlog item.
+   Content for a place outside the repo and its docs repo (a wiki, a paper) becomes a line on the run
+   note: the pipeline writes nothing there.
 
 Then set `Spec:` and `Stage: tickets` in the block.

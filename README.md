@@ -19,8 +19,8 @@ claude plugin install agent-workflow@agent-workflow
 ## Getting changes
 
 - **Installed from a local folder** (as above): Claude Code reads the plugin straight from that folder, from
-  whatever branch is checked out there. After a merge, pull `main` in it, then start a new session or run
-  `/reload-plugins`. No version bump, no plugin update.
+  whatever branch is checked out there. After a merge, switch that folder to `main` and pull, then start a new session
+  or run `/reload-plugins`. No version bump, no plugin update.
 - **Installed from GitHub** (`claude plugin marketplace add jh-RLI/agent-workflow`): Claude Code works on a
   copy that stays at the `version` in `.claude-plugin/plugin.json`. A change arrives only after that version
   was raised and the user ran `claude plugin marketplace update agent-workflow` and `claude plugin update
