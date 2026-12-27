@@ -4,6 +4,10 @@ Every change adds a line under "Unreleased", written for the people who use the 
 
 ## Unreleased
 
+- Merge hook: Claude asks before every `gh pr merge` and every push to the remote's default branch,
+  `main`, `master` or `develop`, also in auto and bypassPermissions mode and for background agents.
+  Force pushes are blocked. It prevents accidents, not deliberate bypassing (limits in the README),
+  applies to all your Claude sessions while the plugin is enabled, and needs `python3`.
 - New skill `triage-work-items`: an agent shows its proposals for waiting tickets, backlog items and
   candidates as a table, you answer in chat ("ok, 3 low, 5 drop"), and it updates the notes. Runs at
   the end of a session or as a round of at most 10 items, and works old backlog tables off bit by bit.
