@@ -17,7 +17,7 @@ mode: HITL                   # AFK (agent alone) | HITL (human in the loop)
 status: open                 # open | claimed | done | dropped
 assignee: null               # GitHub handle, else first name, or `agent`; empty while unclaimed
 for: [student, agent]        # who may take it: maintainer | student | colleague | agent
-priority: medium             # high | medium | low; empty = not yet triaged
+priority: medium             # high | medium | low, within the project
 difficulty: easy             # easy | medium | hard: skill and context needed, not effort
 size: S                      # S (≤ ½ day) | M (≤ 2 days) | L (more: split before assigning)
 decide_with: [Jonas]         # people the assignee must decide with; empty list if none
@@ -37,6 +37,8 @@ Meaning of the less obvious ones:
 - **difficulty vs size.** Difficulty is how hard (filters what a student can take), size is how
   long (what a workload overview sums: S = 0.5, M = 2, L = 5 days). Keep both; "small but tricky"
   and "big but simple" are both real.
+- **priority.** Ranks within one project only. High: hurts users now, or blocks other work. Medium:
+  clearly worth doing, nothing breaks without it. Low: nice to have.
 - **decide_with.** When set, the note has a section `## Decide with <name>` listing each decision
   the assignee must not take alone. HITL is different: it means a human works *in* the loop, not
   that someone must sign off on specific decisions.
@@ -50,7 +52,12 @@ Meaning of the less obvious ones:
 - **Mechanical fields** are always set by the agent, never left to a human: `kind`, `project`,
   `map`, `origin`, `status`, `assignee`, `created`, `closed`, `needs_you`.
 - **Judgment fields** (`for`, `priority`, `difficulty`, `size`, `decide_with`) are filled by the
-  agent as a proposal with `triaged: false`. Only a human sets `triaged: true`.
+  agent as a proposal with `triaged: false`.
+- **`triaged: true`** is set by a human, or by an agent after the human's explicit answer for that
+  item. A blanket "ok" covers exactly the items shown. Agents working alone never set it.
+- **Changing a confirmed value:** an agent writes the new proposal and the reason in the note and sets
+  `triaged: false`. It never changes a confirmed value silently.
+- Closed items need no triage: `triaged: false` on a `done` or `dropped` item means nothing.
 
 ## Checklist
 
