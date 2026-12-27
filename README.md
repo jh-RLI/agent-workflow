@@ -27,3 +27,15 @@ claude plugin install agent-workflow@agent-workflow
   copy that stays at the `version` in `.claude-plugin/plugin.json`. A change arrives only after that version
   was raised and the user ran `claude plugin marketplace update agent-workflow` and `claude plugin update
   agent-workflow@agent-workflow`.
+## Merge hook
+
+While the plugin is enabled, a hook checks every shell command Claude is about to run, in every
+repository:
+
+- **Asks you first:** `gh pr merge`, and any push to the remote's default branch, `main`, `master` or
+  `develop`. This also holds in auto and bypassPermissions mode and for background agents.
+- **Blocks:** every force push, `--force-with-lease` included.
+
+It needs `python3` on the `PATH`; without it, commands run unchecked. It recognises commands by their
+text, so it prevents accidents, not deliberate bypassing: aliases, scripts, `bash -c "..."`,
+`git --git-dir` and `gh api` get past it. Test: `python3 -m unittest discover tests`.
