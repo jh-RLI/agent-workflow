@@ -55,6 +55,7 @@ Meaning of the less obvious ones:
   agent as a proposal with `triaged: false`.
 - **`triaged: true`** is set by a human, or by an agent after the human's explicit answer for that
   item. A blanket "ok" covers exactly the items shown. Agents working alone never set it.
+  How to ask for that answer: [`triage-work-items`](../skills/triage-work-items/SKILL.md).
 - **Changing a confirmed value:** an agent writes the new proposal and the reason in the note and sets
   `triaged: false`. It never changes a confirmed value silently.
 - Closed items need no triage: `triaged: false` on a `done` or `dropped` item means nothing.
