@@ -21,6 +21,7 @@ priority: medium             # high | medium | low; empty = not yet triaged
 difficulty: easy             # easy | medium | hard: skill and context needed, not effort
 size: S                      # S (≤ ½ day) | M (≤ 2 days) | L (more: split before assigning)
 decide_with: [Jonas]         # people the assignee must decide with; empty list if none
+needs_you: null              # one-line question that stopped an agent; empty = nothing to answer
 triaged: false               # true once a human confirmed for/priority/difficulty/size/decide_with
 blocked_by: []               # ids of work items that must be done first
 created: 2026-12-21
@@ -39,11 +40,15 @@ Meaning of the less obvious ones:
 - **decide_with.** When set, the note has a section `## Decide with <name>` listing each decision
   the assignee must not take alone. HITL is different: it means a human works *in* the loop, not
   that someone must sign off on specific decisions.
+- **needs_you.** Set by an agent that stops on something only a human can answer; the note then has a
+  section `## Needs you` with the options and the agent's recommendation. Agents never start an item
+  while it is set. Whoever records the human's answer clears it. Not the same as `blocked_by`, which
+  waits for another work item.
 
 ## Who fills what
 
 - **Mechanical fields** are always set by the agent, never left to a human: `kind`, `project`,
-  `map`, `origin`, `status`, `assignee`, `created`, `closed`.
+  `map`, `origin`, `status`, `assignee`, `created`, `closed`, `needs_you`.
 - **Judgment fields** (`for`, `priority`, `difficulty`, `size`, `decide_with`) are filled by the
   agent as a proposal with `triaged: false`. Only a human sets `triaged: true`.
 
@@ -57,7 +62,8 @@ cannot (e.g. an unknown project slug) instead of guessing.
 3. `status: claimed` has an `assignee`; `status: open` has none.
 4. `status: done | dropped` has `closed`; `open | claimed` has `closed: null`.
 5. `decide_with` not empty → the `## Decide with …` section exists.
-6. `size: L` and unclaimed → propose a split before anyone takes it.
-7. Old items (fields like `owner`, `claimed`, `labels`, or `status: resolved`, or a backlog row
+6. `needs_you` set → the `## Needs you` section exists.
+7. `size: L` and unclaimed → propose a split before anyone takes it.
+8. Old items (fields like `owner`, `claimed`, `labels`, or `status: resolved`, or a backlog row
    without its own note) are converted when touched: `claimed` → `assignee`, `resolved` → `done`,
    drop `owner` and ticket `labels`, give the backlog row its own note. No bulk migration.
