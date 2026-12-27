@@ -15,6 +15,8 @@ claude plugin install agent-workflow@agent-workflow
 
 - `pipeline`: does the stage a piece of work is at, `/agent-workflow:pipeline <path to the ticket or backlog
   note>`. Ships spec and tickets so far, up to the first human gate.
+- `triage-work-items`: shows an agent's proposals for waiting tickets, backlog items and candidates as a table
+  and writes your answers into the notes.
 
 ## Getting changes
 
